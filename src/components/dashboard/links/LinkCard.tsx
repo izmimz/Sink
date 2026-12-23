@@ -34,7 +34,6 @@ export function LinkCard({ link }: { link: DashboardLink }) {
   const [nowUnix] = useState(() => Math.floor(Date.now() / 1000))
 
   const showOwnerControls = isAdmin && accessEnabled
-  const ownerLabel = showOwnerControls && link.ownerEmail ? link.ownerEmail : undefined
 
   const counters = countersCtx?.countersMap[link.id]
   const countersError = countersCtx?.counterErrorIds.has(link.id) ?? false
@@ -133,15 +132,6 @@ export function LinkCard({ link }: { link: DashboardLink }) {
                 {isExpired ? (
                   <Badge variant="destructive" className="ml-1 shrink-0">
                     {t('links.expired')}
-                  </Badge>
-                ) : null}
-                {ownerLabel ? (
-                  <Badge
-                    variant="outline"
-                    className="ml-1 max-w-32 min-w-0 shrink-0 truncate"
-                    title={ownerLabel}
-                  >
-                    {ownerLabel}
                   </Badge>
                 ) : null}
               </div>

@@ -146,6 +146,9 @@ export default defineConfig(({ isPreview, mode }) => {
       entrypoint: '.output/server/worker.mjs',
       compatibilityDate: '2026-07-13',
       compatibilityFlags: ['nodejs_compat'],
+      // groww creative: only the custom domain is public.
+      workersDev: false,
+      previewUrls: false,
       observability: {
         logs: {
           enabled: true,
